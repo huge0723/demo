@@ -20,13 +20,13 @@ app:
   datasource:
     oracle:
       jdbc-url: jdbc:oracle:thin:@localhost:1521/FREEPDB1
-      username: DEV
-      password: password
+      username: dev
+      password: dev1234
       driver-class-name: oracle.jdbc.OracleDriver
       initialization-fail-timeout: -1
     postgres:
-      jdbc-url: jdbc:postgresql://localhost:5433/mydb
-      username: postgres
-      password: password
+      jdbc-url: jdbc:postgresql://localhost:5432/project1
+      username: admin
+      password: admin1234
       driver-class-name: org.postgresql.Driver
       initialization-fail-timeout: -1
