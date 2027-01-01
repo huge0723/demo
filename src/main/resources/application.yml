@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: demo
+  docker:
+    compose:
+      enabled: false
+  batch:
+    jdbc:
+      initialize-schema: never
+    job:
+      enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.batch.jdbc.autoconfigure.BatchJdbcAutoConfiguration  # Spring Batch
+      - org.springframework.boot.data.jdbc.autoconfigure.DataJdbcRepositoriesAutoConfiguration # Spring Data JDBC
+      - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration # Spring Data JPA - Hibernate
+      - org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration # Spring Data JPA - Repository
+      - org.springframework.ai.vectorstore.oracle.autoconfigure.OracleVectorStoreAutoConfiguration # Spring AI Oracle Vector Store
+app:
+  datasource:
+    oracle:
+      jdbc-url: jdbc:oracle:thin:@localhost:1521/FREEPDB1
+      username: DEV
+      password: password
+      driver-class-name: oracle.jdbc.OracleDriver
+      initialization-fail-timeout: -1
+    postgres:
+      jdbc-url: jdbc:postgresql://localhost:5433/mydb
+      username: postgres
+      password: password
+      driver-class-name: org.postgresql.Driver
+      initialization-fail-timeout: -1
