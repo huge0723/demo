@@ -101,6 +101,8 @@ tasks.register('dockerUp', Exec) {
     description = 'Build and start Docker containers'
 	workingDir = project.projectDir
     commandLine 'docker', 'compose', 'up', '-d', '--build'
+    standardOutput = System.out
+    errorOutput = System.err    
 }
 
 tasks.register('dockerDown', Exec) {
@@ -108,13 +110,16 @@ tasks.register('dockerDown', Exec) {
     description = 'Stop and remove Docker containers'
 	workingDir = project.projectDir
     commandLine 'docker', 'compose', 'down'
-}
-
-tasks.register('dockerRestart', Exec) {
-    group = 'docker'
-    description = 'Rebuild and restart Docker containers'
-	workingDir = project.projectDir
-    commandLine 'docker', 'compose', 'up', '-d', '--build', '--force-recreate'
     standardOutput = System.out
     errorOutput = System.err
 }
+
+tasks.register('dockerStop', Exec) {
+    group = 'docker'
+    description = 'Stop and remove Docker containers'
+	workingDir = project.projectDir
+    commandLine 'docker', 'compose', 'stop'
+    standardOutput = System.out
+    errorOutput = System.err
+}
+
